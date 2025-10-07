@@ -1,12 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
-import { usePage } from "../layout/PageContext";
+import { Link } from "react-router-dom";
 
-/** A form that allows users to register for a new account */
 export default function Register() {
   const { register } = useAuth();
-  const { setPage } = usePage();
-
   const [error, setError] = useState(null);
 
   const tryRegister = async (formData) => {
@@ -14,9 +11,10 @@ export default function Register() {
 
     const username = formData.get("username");
     const password = formData.get("password");
+    const name = formData.get("name");
+
     try {
-      await register({ username, password });
-      setPage("activities");
+      await register({ username, password, name });
     } catch (e) {
       setError(e.message);
     }
@@ -24,8 +22,12 @@ export default function Register() {
 
   return (
     <>
-      <h1>Register for an account</h1>
+      <h1>Create an account</h1>
       <form action={tryRegister}>
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
         <label>
           Username
           <input type="text" name="username" required />
@@ -37,9 +39,8 @@ export default function Register() {
         <button>Register</button>
         {error && <p role="alert">{error}</p>}
       </form>
-      <a onClick={() => setPage("login")}>
-        Already have an account? Log in here.
-      </a>
+
+      <Link to="/login">Already have an account? Log in here.</Link>
     </>
   );
 }

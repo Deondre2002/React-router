@@ -3,7 +3,9 @@ const API = import.meta.env.VITE_API;
 /** Fetches an array of activities from the API. */
 export async function getActivities() {
   try {
-    const response = await fetch(API + "/activities");
+    const response = await fetch(
+      "https://fitnesstrac-kr.herokuapp.com/api/activities"
+    );
     const result = await response.json();
     return result;
   } catch (e) {
@@ -12,16 +14,11 @@ export async function getActivities() {
   }
 }
 
-/**
- * Sends a new activity to the API to be created.
- * A valid token is required.
- */
 export async function createActivity(token, activity) {
   if (!token) {
     throw Error("You must be signed in to create an activity.");
   }
-
-  const response = await fetch(API + "/activities", {
+  response = await fetch(API + "/activities", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -36,10 +33,6 @@ export async function createActivity(token, activity) {
   }
 }
 
-/**
- * Requests the API to delete the activity with the given ID.
- * A valid token is required.
- */
 export async function deleteActivity(token, id) {
   if (!token) {
     throw Error("You must be signed in to delete an activity.");
